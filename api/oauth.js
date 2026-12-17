@@ -10,7 +10,10 @@ export default async function handler(req,res){
  const issuer=base(req), secret=process.env.MCP_ACCESS_TOKEN;
  const path="/"+(req.query?.route || (req.url||"").split("?")[0].split("/").pop());
  if(!secret){res.status(500).json({error:"server_configuration_error"});return;}
- if(path==="/resource" || path.endsWith("/.well-known/oauth-protected-resource")){\n  res.setHeader("Cache-Control","no-store"); return res.json({resource:issuer,authorization_servers:[issuer],scopes_supported:["mcp"]});\n }\n if(path==="/metadata" || path.endsWith("/.well-known/oauth-authorization-server")){
+ if(path==="/resource" || path.endsWith("/.well-known/oauth-protected-resource")){
+  res.setHeader("Cache-Control","no-store"); return res.json({resource:issuer,authorization_servers:[issuer],scopes_supported:["mcp"]});
+ }
+ if(path==="/metadata" || path.endsWith("/.well-known/oauth-authorization-server")){
   res.setHeader("Cache-Control","no-store"); return res.json({issuer,authorization_endpoint:issuer+"/oauth/authorize",token_endpoint:issuer+"/oauth/token",registration_endpoint:issuer+"/oauth/register",response_types_supported:["code"],grant_types_supported:["authorization_code"],code_challenge_methods_supported:["S256"],token_endpoint_auth_methods_supported:["none"],scopes_supported:["mcp"]});
  }
  if(path.endsWith("/register")){
