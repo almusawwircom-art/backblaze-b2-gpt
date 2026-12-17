@@ -1,1 +1,32 @@
-{"functions":{"api/mcp.js":{"maxDuration":60}},"rewrites":[{"source":"/mcp","destination":"/api/mcp"}]}
+{
+  "functions": {
+    "api/mcp.js": {
+      "maxDuration": 60
+    },
+    "api/oauth.js": {
+      "maxDuration": 10
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/.well-known/oauth-authorization-server",
+      "destination": "/api/oauth?route=metadata"
+    },
+    {
+      "source": "/oauth/authorize",
+      "destination": "/api/oauth?route=authorize"
+    },
+    {
+      "source": "/oauth/token",
+      "destination": "/api/oauth?route=token"
+    },
+    {
+      "source": "/oauth/register",
+      "destination": "/api/oauth?route=register"
+    },
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
+    }
+  ]
+}
