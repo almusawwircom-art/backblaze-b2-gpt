@@ -7,7 +7,7 @@
       "maxDuration": 10
     }
   },
-  "rewrites": [
+  "rewrites": [\n    {\n      "source": "/.well-known/oauth-protected-resource",\n      "destination": "/api/oauth?route=resource"\n    },
     {
       "source": "/.well-known/oauth-authorization-server",
       "destination": "/api/oauth?route=metadata"
