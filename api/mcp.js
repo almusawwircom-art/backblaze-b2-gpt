@@ -27,6 +27,6 @@ server.setRequestHandler(CallToolRequestSchema,async(req)=>{
 });
 export default async function handler(req,res){
  const token=process.env.MCP_ACCESS_TOKEN, got=req.headers.authorization?.replace(/^Bearer\s+/i,"")||req.headers["x-mcp-token"];
- if(!token||got!==token){res.statusCode=401;res.setHeader("content-type","application/json");return res.end(JSON.stringify({error:"Unauthorized"}));}
+ if(!token||got!==token){res.statusCode=401;res.setHeader("content-type","application/json");res.setHeader("WWW-Authenticate", `Bearer resource_metadata="${process.env.OAUTH_ISSUER||"https://backblaze-b2-gpt-ak-dev-studio1.vercel.app"}/.well-known/oauth-protected-resource", scope="mcp"`);return res.end(JSON.stringify({error:"Unauthorized"}));}
  const transport=new StreamableHTTPServerTransport({sessionIdGenerator:undefined});await server.connect(transport);await transport.handleRequest(req,res);
 }
