@@ -6,6 +6,14 @@ const make = (payload, secret) => { const body=b64(payload); return body+"."+sig
 const verify = (value, secret) => { const [body,sig]=String(value||"").split("."); if(!body||!sig||sign(body,secret)!==sig) return null; try{return JSON.parse(Buffer.from(body,"base64url").toString());}catch{return null;} };
 const base = (req) => process.env.OAUTH_ISSUER || "https://backblaze-b2-gpt-ak-dev-studio1.vercel.app";
 const html = (s) => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const bodyOf = (req) => {
+ if (req.body && typeof req.body === "object") return req.body;
+ if (typeof req.body === "string") {
+  try { return JSON.parse(req.body); } catch {}
+  try { return Object.fromEntries(new URLSearchParams(req.body)); } catch {}
+ }
+ return {};
+};
 export default async function handler(req,res){
  const issuer=base(req), secret=process.env.MCP_ACCESS_TOKEN;
  const path="/"+(req.query?.route || (req.url||"").split("?")[0].split("/").pop());
